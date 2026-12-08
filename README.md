@@ -1,5 +1,7 @@
 # IMDb Sentiment Analysis Machine Learning Model
 
+**[🚀 Try the Live Web Demo](https://imdb-sentiment-analysis-kyrmwy86yuj66ng2u3kxnw.streamlit.app)**
+
 An end-to-end Natural Language Processing (NLP) project that classifies movie reviews as positive or negative using a dataset of 50,000 IMDb reviews.
 
 ## 🚀 Tech Stack
