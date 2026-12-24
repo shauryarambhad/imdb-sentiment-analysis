@@ -21,4 +21,4 @@ An end-to-end Natural Language Processing (NLP) project that classifies movie re
 3. **Serialization:** The trained pipeline components are saved using `Joblib` (`sentiment_model.pkl` and `tfidf_vectorizer.pkl`) for rapid live inference without retraining.
 
 ## 💡 Key Learnings & Limitations
-While the model achieves strong accuracy on standard reviews, classical TF-IDF approaches can occasionally struggle with advanced linguistic nuance, sarcasm, or oxymorons (e.g., interpreting "horribly good" literally based on vocabulary weights). Future iterations could explore transformer-based models (like BERT) for deeper context comprehension.
+While the model achieves an accuracy of 89.87% on standard reviews, classical TF-IDF approaches can occasionally struggle with advanced linguistic nuance, sarcasm, or oxymorons (e.g., interpreting "horribly good" literally based on vocabulary weights). Future iterations could explore transformer-based models (like BERT) for deeper context comprehension.
