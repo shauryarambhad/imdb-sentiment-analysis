@@ -51,7 +51,6 @@ with col3:
 
 # 4. Bind the text_area to the same key
 
-)
 review = st.text_area("Enter a movie review:", placeholder="e.g., This movie was an absolute masterpiece!")
 
 if st.button("Analyze Sentiment"):
