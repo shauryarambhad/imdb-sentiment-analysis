@@ -65,10 +65,7 @@ if st.button("Analyze Sentiment"):
             st.success(f"**Positive** ({pos_prob:.1%} confidence)")
         else:
             st.error(f"**Negative** ({neg_prob:.1%} confidence)")
-            if pos_prob >= neg_prob:
-            st.success(f"**Positive** ({pos_prob:.1%} confidence)")
-        else:
-            st.error(f"**Negative** ({neg_prob:.1%} confidence)")
+    
 
         feature_names = vectorizer.get_feature_names_out()
         weights = model.coef_[0]
