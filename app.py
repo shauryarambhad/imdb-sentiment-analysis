@@ -65,5 +65,21 @@ if st.button("Analyze Sentiment"):
             st.success(f"**Positive** ({pos_prob:.1%} confidence)")
         else:
             st.error(f"**Negative** ({neg_prob:.1%} confidence)")
+            if pos_prob >= neg_prob:
+            st.success(f"**Positive** ({pos_prob:.1%} confidence)")
+        else:
+            st.error(f"**Negative** ({neg_prob:.1%} confidence)")
+
+        feature_names = vectorizer.get_feature_names_out()
+        weights = model.coef_[0]
+        row = X.toarray()[0]
+        impacts = [(feature_names[i], row[i] * weights[i]) for i in row.nonzero()[0]]
+        impacts.sort(key=lambda pair: pair[1], reverse=True)
+
+        top_pos = [f"{w} (+{s:.2f})" for w, s in impacts[:3] if s > 0]
+        top_neg = [f"{w} ({s:.2f})" for w, s in sorted(impacts, key=lambda pair: pair[1])[:3] if s < 0]
+
+        st.caption(f"Top drivers — Positive: {', '.join(top_pos) or 'none'} | Negative: {', '.join(top_neg) or 'none'}")
     else:
         st.warning("Please enter a review first.")
+    
