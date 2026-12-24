@@ -11,7 +11,6 @@ model, vectorizer = load_model()
 
 st.title("IMDb Movie Review Sentiment Analyzer")
 st.write("Trained on 50,000 IMDb reviews using TF-IDF and Logistic Regression.")
-import streamlit as st
 
 # 1. Initialize session state for the input box
 if "review_text" not in st.session_state:
@@ -52,7 +51,11 @@ with col3:
 # 4. Bind the text_area to the same key
 
 review = st.text_area("Enter a movie review:", placeholder="e.g., This movie was an absolute masterpiece!")
-
+review = st.text_area(
+    "Enter a movie review:",
+    key="review_text",
+    placeholder="e.g., This movie was an absolute masterpiece!",
+)
 if st.button("Analyze Sentiment"):
     if review.strip():
         X = vectorizer.transform([review])
